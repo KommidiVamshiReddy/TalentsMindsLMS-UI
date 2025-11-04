@@ -17,90 +17,54 @@ const companies = [
 export default function CompanyMarquee() {
   return (
     <div className="marquee-wrapper">
-      <h2>Our Hiring Partners</h2>
+      <div className="marquee-inner wrap">
+        <h2 className="marquee-title">Our Hiring Partners</h2>
 
-      <div className="marquee">
-        <div className="track">
-          {companies.concat(companies).map((c, i) => (
-            <div className="logo" key={i}>
-              <img src={c.logo} alt={c.name} loading="lazy" />
-            </div>
-          ))}
+        <div className="marquee" aria-hidden="true">
+          <div className="track">
+            {companies.concat(companies).map((c, i) => (
+              <div className="logo" key={i}>
+                <img src={c.logo} alt={c.name} loading="lazy" />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
       <style>{`
-        /* Basic container */
-        .marquee-wrapper {
-          text-align: center;
-          padding: 50px 0;
-          background: #f8fafc;
-          overflow: hidden;
-        }
+        .marquee-wrapper { padding: 48px 0; background: #f8fafc; overflow: hidden; }
+        .wrap { max-width:1100px; margin:0 auto; padding: 0 16px; box-sizing:border-box; }
+        .marquee-title { color:#0f172a; font-size:1.6rem; font-weight:800; margin:0 0 18px; text-align:left; }
 
-        .marquee-wrapper h2 {
-          color: #0f172a;
-          font-size: 1.8rem;
-          font-weight: 800;
-          margin-bottom: 30px;
-        }
-
-        /* Marquee area */
-        .marquee {
-          overflow: hidden;
-          width: 100%;
-          position: relative;
-        }
-
+        .marquee { overflow:hidden; width:100%; }
         .track {
-          display: flex;
-          animation: scroll 25s linear infinite;
-          width: fit-content;
+          display:flex;
+          flex-wrap: nowrap;            /* prevent logos wrapping to next line */
+          align-items:center;
+          gap: 36px;
+          min-width: 200%;              /* duplicated set fits in track for smooth translate */
+          animation: scroll 28s linear infinite;
         }
 
-        .logo {
-          flex: 0 0 auto;
-          margin: 0 40px;
-          transition: transform 0.3s ease;
-        }
-
-        .logo:hover {
-          transform: scale(1.1);
-        }
-
-        .logo img {
-          height: 50px;
-          width: auto;
-          object-fit: contain;
-          filter: grayscale(20%);
-          transition: filter 0.3s;
-        }
-
-        .logo img:hover {
-          filter: grayscale(0%);
-        }
+        .logo { flex: 0 0 auto; display:flex; align-items:center; justify-content:center; }
+        .logo img { height:48px; width:auto; object-fit:contain; display:block; filter:grayscale(20%); }
 
         @keyframes scroll {
-          from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
         }
 
-        /* Responsive tweaks */
-        @media (max-width: 768px) {
-          .marquee-wrapper h2 {
-            font-size: 1.4rem;
-          }
-          .logo {
-            margin: 0 20px;
-          }
-          .logo img {
-            height: 38px;
-          }
+        /* responsive */
+        @media (max-width: 900px) {
+          .track { gap: 24px; }
+          .logo img { height:40px; }
+          .marquee-title { font-size:1.25rem; }
         }
 
-        /* Global fix: Prevent body scrollbar */
-        html, body {
-          overflow-x: hidden !important;
+        @media (max-width: 420px) {
+          .track { gap:16px; }
+          .logo img { height:34px; }
+          .marquee-wrapper { padding: 28px 0; }
         }
       `}</style>
     </div>

@@ -2,28 +2,28 @@ import React, { useState, useEffect, useRef } from "react";
 
 const testimonials = [
   {
-    name: "Priya Sharma",
+    name: "Vamshi Krishna",
     role: "Software Engineer at Infosys",
-    text: "TalentMinds helped me land my dream job! The courses are practical and the mentors are very supportive.",
-    image: "https://randomuser.me/api/portraits/women/44.jpg",
+    text: "TalentMinds completely changed how I approach learning. The mentors were patient and helped me master full-stack development.",
+    image: "https://randomuser.me/api/portraits/men/61.jpg",
   },
   {
-    name: "Rahul Verma",
-    role: "Full Stack Developer at TCS",
-    text: "The hands-on projects and career support were game changers for me. Highly recommended!",
+    name: "Tugendar Reddy",
+    role: "Frontend Developer at TCS",
+    text: "The hands-on projects and detailed feedback boosted my confidence. I loved how practical the sessions were!",
+    image: "https://randomuser.me/api/portraits/men/46.jpg",
+  },
+  {
+    name: "Sai Shashank",
+    role: "Data Analyst at Wipro",
+    text: "TalentMinds gave me real-world skills. The projects and mock interviews helped me crack my dream job.",
     image: "https://randomuser.me/api/portraits/men/32.jpg",
   },
   {
-    name: "Sneha Patil",
-    role: "Data Scientist at Wipro",
-    text: "I loved the interactive learning experience and the community. I upskilled and got placed quickly.",
-    image: "https://randomuser.me/api/portraits/women/68.jpg",
-  },
-  {
-    name: "Amit Singh",
+    name: "Manikanta Reddy",
     role: "Cloud Engineer at IBM",
-    text: "The curriculum is up-to-date and the support team is always ready to help. Great experience!",
-    image: "https://randomuser.me/api/portraits/men/45.jpg",
+    text: "Great platform for anyone wanting to upskill! The mentors are industry experts, and the learning path is well structured.",
+    image: "https://randomuser.me/api/portraits/men/77.jpg",
   },
 ];
 
@@ -52,52 +52,31 @@ export default function Testimonials() {
       onMouseLeave={() => setPaused(false)}
     >
       <h2 className="tm-testimonials-title">What Our Learners Say</h2>
+
       <div className="tm-testimonials-carousel">
-        <button
-          className="tm-arrow tm-arrow-left"
-          onClick={() => goTo(-1)}
-          aria-label="Previous"
-        >
-          <svg width="24" height="24" fill="none">
-            <path
-              d="M15 19l-7-7 7-7"
-              stroke="#2563eb"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+        <button className="tm-arrow tm-arrow-left" onClick={() => goTo(-1)}>
+          ‹
         </button>
 
-        <div className="tm-testimonial-card">
+        <div key={index} className="tm-testimonial-card fade-in">
           <img
             src={testimonials[index].image}
             alt={testimonials[index].name}
             className="tm-testimonial-img"
           />
-          <div className="tm-testimonial-content">
-            <p className="tm-testimonial-text">"{testimonials[index].text}"</p>
-            <div className="tm-testimonial-meta">
-              <span className="tm-testimonial-name">{testimonials[index].name}</span>
-              <span className="tm-testimonial-role">{testimonials[index].role}</span>
-            </div>
+          <p className="tm-testimonial-text">"{testimonials[index].text}"</p>
+          <div className="tm-testimonial-meta">
+            <span className="tm-testimonial-name">
+              {testimonials[index].name}
+            </span>
+            <span className="tm-testimonial-role">
+              {testimonials[index].role}
+            </span>
           </div>
         </div>
 
-        <button
-          className="tm-arrow tm-arrow-right"
-          onClick={() => goTo(1)}
-          aria-label="Next"
-        >
-          <svg width="24" height="24" fill="none">
-            <path
-              d="M9 5l7 7-7 7"
-              stroke="#2563eb"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+        <button className="tm-arrow tm-arrow-right" onClick={() => goTo(1)}>
+          ›
         </button>
       </div>
 
@@ -112,126 +91,147 @@ export default function Testimonials() {
       </div>
 
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
         .tm-testimonials-section {
-          background: #fff;
-          padding: 80px 0;
+          background: linear-gradient(180deg, #f9fbff 0%, #ffffff 100%);
+          padding: 90px 20px;
           text-align: center;
+          font-family: 'Inter', sans-serif;
         }
+
         .tm-testimonials-title {
           font-size: 2.4rem;
           font-weight: 800;
           color: #0b4da3;
-          margin-bottom: 48px;
-          letter-spacing: 0.5px;
+          margin-bottom: 60px;
+          letter-spacing: 0.3px;
         }
+
         .tm-testimonials-carousel {
           display: flex;
           align-items: center;
           justify-content: center;
-          gap: 32px;
-          max-width: 760px;
-          margin: 0 auto;
+          gap: 24px;
           flex-wrap: wrap;
+          max-width: 850px;
+          margin: 0 auto;
+          position: relative;
         }
+
         .tm-testimonial-card {
-          background: #f9fafb;
-          border-radius: 16px;
-          box-shadow: 0 4px 24px rgba(11,77,163,0.08);
-          padding: 32px 24px;
-          max-width: 360px;
-          flex: 1 1 360px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          transition: transform 0.3s, box-shadow 0.3s;
+          background: #ffffff;
+          border-radius: 20px;
+          box-shadow: 0 6px 25px rgba(11, 77, 163, 0.1);
+          padding: 40px 28px;
+          max-width: 400px;
+          text-align: center;
+          transition: all 0.4s ease;
+          border: 1px solid #e6ecf8;
         }
+
         .tm-testimonial-card:hover {
-          transform: translateY(-6px) scale(1.02);
-          box-shadow: 0 8px 32px rgba(37,99,235,0.13);
+          transform: translateY(-8px);
+          box-shadow: 0 10px 35px rgba(37, 99, 235, 0.15);
         }
+
+        .fade-in {
+          animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
         .tm-testimonial-img {
-          width: 80px;
-          height: 80px;
+          width: 90px;
+          height: 90px;
           border-radius: 50%;
           object-fit: cover;
           margin-bottom: 20px;
           border: 3px solid #2563eb;
-          box-shadow: 0 2px 8px rgba(37,99,235,0.10);
         }
-        .tm-testimonial-content {
-          text-align: center;
-        }
+
         .tm-testimonial-text {
           font-size: 1.1rem;
           color: #374151;
           margin-bottom: 22px;
+          line-height: 1.6;
           font-style: italic;
-          line-height: 1.5;
         }
+
         .tm-testimonial-name {
           font-weight: 700;
           color: #0b4da3;
-          font-size: 1.06rem;
+          font-size: 1.05rem;
+          display: block;
         }
+
         .tm-testimonial-role {
           color: #64748b;
           font-size: 0.95rem;
+          margin-top: 2px;
+          display: block;
         }
+
         .tm-arrow {
-          background: #eef6ff;
+          background: #f0f4ff;
           border: none;
           border-radius: 50%;
-          width: 40px;
-          height: 40px;
+          width: 44px;
+          height: 44px;
           display: flex;
           align-items: center;
           justify-content: center;
+          font-size: 28px;
+          color: #2563eb;
           cursor: pointer;
-          transition: background 0.2s;
+          transition: all 0.3s ease;
         }
+
         .tm-arrow:hover {
           background: #2563eb;
+          color: #fff;
+          transform: scale(1.1);
         }
-        .tm-arrow:hover svg path {
-          stroke: #fff;
-        }
+
         .tm-dots {
           display: flex;
           justify-content: center;
           gap: 10px;
-          margin-top: 32px;
+          margin-top: 36px;
         }
+
         .tm-dot {
           width: 12px;
           height: 12px;
           border-radius: 50%;
           background: #c0cdea;
-          display: inline-block;
           cursor: pointer;
-          transition: background 0.3s;
+          transition: all 0.3s ease;
         }
+
         .tm-dot.active {
           background: #2563eb;
+          transform: scale(1.2);
         }
-        @media (max-width: 900px) {
-          .tm-testimonials-carousel {
-            gap: 16px;
+
+        @media (max-width: 768px) {
+          .tm-testimonials-title {
+            font-size: 1.9rem;
           }
           .tm-testimonial-card {
-            max-width: 95%;
-            margin: 0 auto;
+            padding: 32px 20px;
+            max-width: 90%;
           }
         }
-        @media (max-width: 600px) {
-          .tm-testimonials-section {
-            padding: 40px 0;
-          }
-          .tm-testimonials-title {
-            font-size: 1.8rem;
-            margin-bottom: 24px;
-          }
-          .tm-testimonial-text {
-            font-size: 1rem;
+
+        @media (max-width: 480px) {
+          .tm-arrow {
+            width: 36px;
+            height: 36px;
+            font-size: 22px;
           }
         }
       `}</style>
